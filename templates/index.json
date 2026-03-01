@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {
+        "tagline": "Premium Smart Lifestyle",
+        "headline": "Upgrade Your Everyday Life",
+        "subheadline": "Discover innovative gadgets and essentials for a smarter, better you.",
+        "cta_text": "Shop Now",
+        "cta_secondary_text": "Explore"
+      }
+    },
+    "featured_product": {
+      "type": "featured-product",
+      "settings": {
+        "show_badge": true,
+        "badge_text": "Featured",
+        "show_stock": true,
+        "benefit_1": "Premium quality materials",
+        "benefit_2": "Fast India-wide delivery",
+        "benefit_3": "7-day easy returns"
+      }
+    },
+    "categories": {
+      "type": "category-showcase",
+      "blocks": {
+        "home": {
+          "type": "category",
+          "settings": { "title": "Home Improvement Gadgets" }
+        },
+        "fitness": {
+          "type": "category",
+          "settings": { "title": "Fitness Essentials" }
+        },
+        "travel": {
+          "type": "category",
+          "settings": { "title": "Travel Smart Products" }
+        }
+      },
+      "block_order": ["home", "fitness", "travel"],
+      "settings": { "heading": "Shop by Category" }
+    },
+    "why_choose": {
+      "type": "why-choose",
+      "blocks": {
+        "cod": {
+          "type": "item",
+          "settings": {
+            "icon": "cod",
+            "title": "COD Available",
+            "text": "Pay when your order is delivered across India."
+          }
+        },
+        "ship": {
+          "type": "item",
+          "settings": {
+            "icon": "ship",
+            "title": "Fast India Shipping",
+            "text": "Quick and reliable delivery to your doorstep."
+          }
+        },
+        "return": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "7-Day Easy Returns",
+            "text": "Hassle-free returns if you're not satisfied."
+          }
+        },
+        "quality": {
+          "type": "item",
+          "settings": {
+            "icon": "quality",
+            "title": "Premium Quality Guaranteed",
+            "text": "We guarantee premium quality on every product."
+          }
+        }
+      },
+      "block_order": ["cod", "ship", "return", "quality"],
+      "settings": { "heading": "Why Choose LifeNest" }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": { "heading": "What Our Customers Say" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Stay in the loop",
+        "subheading": "Subscribe for exclusive offers and new arrivals.",
+        "button_text": "Subscribe"
+      }
+    }
+  },
+  "order": ["hero", "featured_product", "categories", "why_choose", "reviews", "newsletter"]
+}

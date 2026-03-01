@@ -1,0 +1,38 @@
+<section class="page-section section-spacing">
+  <div class="page-width">
+    <h1 class="fade-in">{{ page.title | default: 'Contact Us' }}</h1>
+    <div class="grid-2" style="margin-top:2rem;">
+      <div class="fade-in">
+        {% if page.content != blank %}
+          <div class="rte" style="color:var(--color-text-secondary);">{{ page.content }}</div>
+        {% else %}
+          <p style="color:var(--color-text-secondary);">Get in touch with LifeNest India. We're here to help.</p>
+          <p style="margin-top:1rem;">Email: {{ shop.email }}</p>
+        {% endif %}
+      </div>
+      <div class="fade-in">
+        {% form 'contact', class: 'contact-form' %}
+          {% if form.posted_successfully? %}
+            <p style="color:var(--color-accent-start);">{{ 'contact.form.success' | t | default: 'Thanks for your message. We'll get back to you soon.' }}</p>
+          {% endif %}
+          {% if form.errors %}
+            <p style="color:#f87171;">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {% endif %}
+          <input type="text" name="contact[name]" class="input" placeholder="{{ 'contact.form.name' | t | default: 'Name' }}" required style="margin-bottom:1rem;">
+          <input type="email" name="contact[email]" class="input" placeholder="{{ 'contact.form.email' | t | default: 'Email' }}" required style="margin-bottom:1rem;">
+          <textarea name="contact[body]" class="input" rows="5" placeholder="{{ 'contact.form.message' | t | default: 'Message' }}" required style="margin-bottom:1rem;"></textarea>
+          <button type="submit" class="btn btn--primary">{{ 'contact.form.send' | t | default: 'Send' }}</button>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "tag": "section",
+  "class": "section-main-contact",
+  "settings": []
+}
+{% endschema %}

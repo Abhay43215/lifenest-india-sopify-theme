@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_trust_badges": true,
+        "show_buy_now": true,
+        "show_stock": true,
+        "show_description": true,
+        "show_faq": true,
+        "show_related": true
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,59 @@
+<section class="collection-page">
+  <div class="page-width">
+    <header class="collection__header fade-in">
+      <h1 class="collection__title">{{ collection.title }}</h1>
+      {% if collection.description != blank %}
+        <div class="collection__desc rte">{{ collection.description }}</div>
+      {% endif %}
+    </header>
+    <div class="collection__grid">
+      {% paginate collection.products by section.settings.products_per_page %}
+        {% for product in collection.products %}
+          <div class="product-card fade-in">
+            <a href="{{ product.url }}">
+              <div class="product-card__image">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | image_url: width: 500 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="400" height="400">
+                {% else %}
+                  <div style="aspect-ratio:1;background:var(--color-secondary);"></div>
+                {% endif %}
+              </div>
+              <div class="product-card__content">
+                <h3 class="product-card__title">{{ product.title }}</h3>
+                <span class="product-card__price">{{ product.price | money }}</span>
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+        {% if paginate.pages > 1 %}
+          <div class="pagination" style="grid-column:1/-1;">
+            {% if paginate.previous %}<a href="{{ paginate.previous.url }}">←</a>{% endif %}
+            {% for part in paginate.parts %}
+              {% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span class="current">{{ part.title }}</span>{% endif %}
+            {% endfor %}
+            {% if paginate.next %}<a href="{{ paginate.next.url }}">→</a>{% endif %}
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 24,
+      "step": 4,
+      "label": "Products per page",
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

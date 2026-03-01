@@ -1,0 +1,52 @@
+<section class="why-choose section-spacing">
+  <div class="page-width">
+    <h2 class="why-choose__title fade-in">{{ section.settings.heading | default: 'Why Choose LifeNest' }}</h2>
+    <div class="why-choose__grid">
+      {% for block in section.blocks %}
+        <div class="why-choose__item glass-card fade-in" {{ block.shopify_attributes }}>
+          <div class="why-choose__icon">{% if block.settings.icon == 'cod' %}₹{% elsif block.settings.icon == 'ship' %}🚚{% elsif block.settings.icon == 'return' %}↩{% else %}✓{% endif %}</div>
+          <h3 class="why-choose__heading">{{ block.settings.title }}</h3>
+          <p class="why-choose__text">{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why choose us",
+  "tag": "section",
+  "class": "section-why-choose",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Choose LifeNest" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "cod", "label": "COD" },
+          { "value": "ship", "label": "Shipping" },
+          { "value": "return", "label": "Returns" },
+          { "value": "quality", "label": "Quality" }
+        ], "default": "quality" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why choose us",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "cod", "title": "COD Available", "text": "Pay when your order is delivered across India." } },
+        { "type": "item", "settings": { "icon": "ship", "title": "Fast India Shipping", "text": "Quick and reliable delivery to your doorstep." } },
+        { "type": "item", "settings": { "icon": "return", "title": "7-Day Easy Returns", "text": "Hassle-free returns if you're not satisfied." } },
+        { "type": "item", "settings": { "icon": "quality", "title": "Premium Quality", "text": "We guarantee premium quality on every product." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

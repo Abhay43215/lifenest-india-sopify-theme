@@ -1,0 +1,15 @@
+<section class="page-section section-spacing">
+  <div class="page-width">
+    <h1 class="fade-in">{{ page.title }}</h1>
+    <div class="rte fade-in" style="color:var(--color-text-secondary);line-height:1.8;">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "class": "section-main-page",
+  "settings": []
+}
+{% endschema %}

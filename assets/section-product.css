@@ -1,0 +1,76 @@
+/* Product Page - LifeNest Premium */
+.product-page { padding: 2rem 0 4rem; }
+.product__grid {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 990px) {
+  .product__grid { grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: start; }
+}
+.product__media {
+  position: sticky;
+  top: 90px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--color-secondary);
+}
+.product__media-main {
+  aspect-ratio: 1;
+  position: relative;
+  cursor: zoom-in;
+}
+.product__media-main img { width: 100%; height: 100%; object-fit: cover; }
+.product__media-thumbs { display: flex; gap: 0.8rem; margin-top: 1rem; padding: 0 0.5rem; overflow-x: auto; }
+.product__media-thumbs img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.product__media-thumbs img.is-active { border-color: var(--color-accent-start); }
+.product__info { padding: 0.5rem 0; }
+.product__title { font-size: clamp(2rem, 3vw, 2.8rem); margin-bottom: 0.5rem; }
+.product__price { font-size: 2.2rem; font-weight: 600; color: var(--color-accent-start); margin-bottom: 1rem; }
+.product__price s { color: var(--color-text-secondary); font-size: 1.6rem; margin-left: 0.5rem; }
+.product__trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.product__trust-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+.product__form { margin-top: 2rem; }
+.product__form .product-form__submit { width: 100%; padding: 1.2rem; font-size: 1.5rem; margin-bottom: 1rem; }
+.product__form .btn--secondary { width: 100%; }
+.product__stock { font-size: 1.3rem; color: var(--color-accent-start); margin-top: 0.5rem; }
+.product__accordion { margin-top: 3rem; border-top: 1px solid var(--glass-border); padding-top: 2rem; }
+.accordion__item { border-bottom: 1px solid var(--glass-border); }
+.accordion__trigger {
+  width: 100%;
+  padding: 1.2rem 0;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--color-text);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.accordion__content { padding: 0 0 1.2rem; font-size: 1.4rem; color: var(--color-text-secondary); line-height: 1.6; }
+.related-products { padding: 4rem 0; }
+.related-products__title { margin-bottom: 2rem; }
+.related-products__slider { display: flex; gap: 1.5rem; overflow-x: auto; padding: 0.5rem 0; scroll-snap-type: x mandatory; }
+.related-product-card { flex: 0 0 280px; scroll-snap-align: start; }
+.countdown { display: flex; gap: 1rem; margin: 1rem 0; }
+.countdown__unit { text-align: center; padding: 0.8rem 1rem; background: var(--glass-bg); border-radius: 12px; min-width: 56px; }
+.countdown__num { font-size: 1.8rem; font-weight: 600; color: var(--color-accent-start); display: block; }
+.countdown__label { font-size: 1rem; color: var(--color-text-secondary); text-transform: uppercase; }

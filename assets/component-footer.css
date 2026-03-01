@@ -1,0 +1,43 @@
+/* Footer - LifeNest */
+.footer {
+  background: var(--color-secondary);
+  border-top: 1px solid var(--glass-border);
+  padding: 4rem 0 2rem;
+  margin-top: 4rem;
+}
+.footer__grid {
+  display: grid;
+  gap: 3rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem 3rem;
+}
+@media (min-width: 750px) {
+  .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; padding: 0 4rem 3rem; }
+}
+.footer__brand h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.footer__tagline { color: var(--color-text-secondary); font-size: 1.4rem; margin-bottom: 1.5rem; }
+.footer__heading {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+.footer__links a {
+  display: block;
+  padding: 0.4rem 0;
+  color: var(--color-text-secondary);
+  font-size: 1.4rem;
+  transition: color 0.2s;
+}
+.footer__links a:hover { color: var(--color-accent-start); }
+.footer__bottom {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-size: 1.3rem;
+}
+.footer__payment-icons { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }

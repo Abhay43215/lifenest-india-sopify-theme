@@ -1,0 +1,128 @@
+/* LifeNest India - Ultra Premium Dark Theme - Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 62.5%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.visually-hidden { position: absolute !important; overflow: hidden; clip: rect(0 0 0 0); height: 1px; width: 1px; margin: -1px; padding: 0; border: 0; }
+.skip-to-content-link { position: absolute; left: -9999px; z-index: 9999; padding: 1rem 1.5rem; background: var(--color-accent-start); color: var(--color-primary); font-weight: 600; }
+.skip-to-content-link:focus { left: 50%; transform: translateX(-50%); top: 1rem; }
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 600; margin: 0 0 0.5em; line-height: 1.2; }
+h1 { font-size: clamp(2.4rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; font-size: inherit; }
+
+/* Layout */
+.main-content { min-height: 60vh; padding-bottom: 4rem; }
+.page-width { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+@media (min-width: 990px) { .page-width { padding: 0 4rem; } }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.4rem;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary {
+  background: var(--accent-gradient);
+  color: var(--color-primary);
+  box-shadow: var(--glow-accent);
+}
+.btn--primary:hover { box-shadow: 0 0 30px rgba(0, 229, 168, 0.5); }
+.btn--secondary {
+  background: var(--glass-bg);
+  color: var(--color-text);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+}
+.btn--secondary:hover { border-color: rgba(0, 229, 168, 0.4); }
+
+/* Glass card */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); }
+
+/* Fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Form inputs */
+.input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input::placeholder { color: var(--color-text-secondary); }
+.input:focus {
+  outline: none;
+  border-color: var(--color-accent-start);
+  box-shadow: 0 0 0 3px rgba(0, 229, 168, 0.15);
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge--accent { background: var(--accent-gradient); color: var(--color-primary); }
+.badge--outline { border: 1px solid var(--color-accent-start); color: var(--color-accent-start); }
+
+/* Section spacing */
+.section-spacing { padding: 5rem 0; }
+@media (min-width: 750px) { .section-spacing { padding: 7rem 0; } }
+
+/* Grid utilities */
+.grid-2 { display: grid; gap: 2rem; }
+@media (min-width: 750px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.grid-3 { display: grid; gap: 2rem; }
+@media (min-width: 750px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 990px) { .grid-3 { gap: 3rem; } }
+
+/* Animations */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up { animation: fadeInUp 0.6s ease forwards; }

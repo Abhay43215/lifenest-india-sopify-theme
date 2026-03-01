@@ -1,0 +1,66 @@
+{
+  "general": {
+    "home": "Home",
+    "shop": "Shop",
+    "shop_now": "Shop Now",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart"
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content"
+  },
+  "sections": {
+    "cart": {
+      "title": "Cart",
+      "subtotal": "Subtotal",
+      "empty": "Your cart is empty",
+      "checkout": "Checkout",
+      "cart_error": "There was an error updating the cart.",
+      "cart_quantity_error_html": "You can only add {{ quantity }} of this item to the cart."
+    },
+    "footer": {
+      "shop": "Shop",
+      "help": "Help",
+      "legal": "Legal",
+      "privacy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "all_rights": "All rights reserved."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "variant": "Variant",
+      "buy_now": "Buy Now",
+      "related": "You may also like",
+      "only_left": "Only {{ count }} left"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account"
+    },
+    "order": {
+      "refund": "Refund Policy"
+    }
+  },
+  "contact": {
+    "page": {
+      "title": "Contact Us"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "send": "Send",
+      "success": "Thanks for your message. We'll get back to you soon."
+    }
+  },
+  "newsletter": {
+    "placeholder": "Your email",
+    "success": "Thanks for subscribing!"
+  }
+}

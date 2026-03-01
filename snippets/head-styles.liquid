@@ -1,0 +1,18 @@
+{{ 'base.css' | asset_url | stylesheet_tag }}
+{{ 'component-header.css' | asset_url | stylesheet_tag }}
+{{ 'component-footer.css' | asset_url | stylesheet_tag }}
+{% if template.name == 'index' %}
+  {{ 'section-hero.css' | asset_url | stylesheet_tag }}
+  {{ 'section-featured-product.css' | asset_url | stylesheet_tag }}
+  {{ 'section-category-grid.css' | asset_url | stylesheet_tag }}
+  {{ 'section-why-choose.css' | asset_url | stylesheet_tag }}
+  {{ 'section-reviews.css' | asset_url | stylesheet_tag }}
+  {{ 'section-newsletter.css' | asset_url | stylesheet_tag }}
+{% endif %}
+{% if template.name == 'product' %}
+  {{ 'section-product.css' | asset_url | stylesheet_tag }}
+{% endif %}
+{% if template.name == 'collection' or template.name == 'cart' %}
+  {{ 'section-collection.css' | asset_url | stylesheet_tag }}
+{% endif %}
+{{ 'cart-drawer.css' | asset_url | stylesheet_tag }}

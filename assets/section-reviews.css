@@ -1,0 +1,29 @@
+/* Customer Reviews - Glass card slider */
+.reviews-section { padding: 5rem 0; }
+.reviews-section__title { text-align: center; margin-bottom: 3rem; }
+.reviews-slider { position: relative; overflow: hidden; }
+.reviews-slider__track {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.reviews-slider__track::-webkit-scrollbar { display: none; }
+.review-card {
+  flex: 0 0 min(100%, 360px);
+  scroll-snap-align: start;
+  padding: 2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  transition: transform 0.3s ease;
+}
+.review-card:hover { transform: translateY(-4px); }
+.review-card__stars { color: #fbbf24; font-size: 1.4rem; margin-bottom: 1rem; letter-spacing: 0.1em; }
+.review-card__text { font-size: 1.4rem; color: var(--color-text-secondary); margin-bottom: 1.5rem; line-height: 1.6; }
+.review-card__author { font-weight: 600; font-size: 1.4rem; }
+.review-card__meta { font-size: 1.2rem; color: var(--color-text-secondary); margin-top: 0.3rem; }

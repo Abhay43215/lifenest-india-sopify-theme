@@ -1,0 +1,129 @@
+<section class="product-page">
+  <div class="page-width">
+    <div class="product__grid">
+      <div class="product__media">
+        <div class="product__media-main">
+          <img
+            src="{{ product.featured_image | image_url: width: 900 }}"
+            alt="{{ product.featured_image.alt | default: product.title | escape }}"
+            width="900"
+            height="900"
+            loading="eager"
+            id="ProductImageMain"
+          >
+        </div>
+        {% if product.images.size > 1 %}
+          <div class="product__media-thumbs">
+            {% for image in product.images %}
+              <img
+                src="{{ image | image_url: width: 144 }}"
+                data-full-size="{{ image | image_url: width: 900 }}"
+                alt="{{ image.alt | escape }}"
+                width="72"
+                height="72"
+                loading="lazy"
+                class="{% if forloop.first %}is-active{% endif %}"
+              >
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+      <div class="product__info">
+        <h1 class="product__title">{{ product.title }}</h1>
+        <div class="product__price">
+          <span class="price">{{ product.selected_or_first_available_variant.price | money }}</span>
+          {% if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price %}
+            <s>{{ product.selected_or_first_available_variant.compare_at_price | money }}</s>
+          {% endif %}
+        </div>
+        {% if section.settings.show_trust_badges %}
+          <div class="product__trust-badges">
+            <span>🔒 Secure Checkout</span>
+            <span>✓ COD Available</span>
+            <span>↩ 7-Day Returns</span>
+          </div>
+        {% endif %}
+        {% form 'product', product, id: 'product-form' %}
+          {% if product.has_only_default_variant %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% else %}
+            <div class="product-form__variants" style="margin-bottom:1rem;">
+              <label style="display:block;margin-bottom:0.5rem;font-size:1.4rem;">{{ 'products.product.variant' | t | default: 'Variant' }}</label>
+              <select name="id" class="input" style="max-width:100%;" data-variant-select>
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %} data-price="{{ variant.price | money }}">
+                    {{ variant.title }}{% unless variant.available %} - {{ 'products.product.sold_out' | t }}{% endunless %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% endif %}
+          <div class="product__form">
+            <button type="submit" class="btn btn--primary product-form__submit" {% unless product.available %}disabled{% endunless %} data-loading-text="Adding...">
+              {% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+            </button>
+            {% if section.settings.show_buy_now %}
+              <button type="submit" name="add" class="btn btn--secondary" formaction="{{ routes.cart_add_url }}?return_to=/checkout" style="margin-top:0.5rem;">
+                {{ 'products.product.buy_now' | t | default: 'Buy Now' }}
+              </button>
+            {% endif %}
+          </div>
+          {% if section.settings.show_stock and product.available and product.selected_or_first_available_variant.inventory_quantity > 0 and product.selected_or_first_available_variant.inventory_quantity <= 10 %}
+            <p class="product__stock">{{ 'products.product.only_left' | t: count: product.selected_or_first_available_variant.inventory_quantity | default: 'Only {{ count }} left' }}</p>
+          {% endif %}
+        {% endform %}
+        {% if product.description != blank and section.settings.show_description %}
+          <div class="product__description rte" style="margin-top:2rem;color:var(--color-text-secondary);font-size:1.4rem;">{{ product.description }}</div>
+        {% endif %}
+        {% if section.settings.show_faq and product.metafields.custom.faq != blank %}
+          <div class="product__accordion">
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false" data-accordion-trigger>FAQs</button>
+              <div class="accordion__content" hidden>{{ product.metafields.custom.faq | metafield_tag }}</div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% if section.settings.show_related and product.collection != blank %}
+      <div class="related-products">
+        <h2 class="related-products__title">{{ 'products.product.related' | t | default: 'You may also like' }}</h2>
+        <div class="related-products__slider">
+          {% assign related_count = 0 %}
+          {% for rec in product.collection.products %}
+            {% if rec.id != product.id and related_count < 6 %}
+              <div class="related-product-card glass-card">
+                <a href="{{ rec.url }}">
+                  <div class="product-card__image">
+                    <img src="{{ rec.featured_image | image_url: width: 400 }}" alt="{{ rec.title | escape }}" loading="lazy" width="280" height="280">
+                  </div>
+                  <div class="product-card__content">
+                    <h3 class="product-card__title">{{ rec.title }}</h3>
+                    <span class="product-card__price">{{ rec.price | money }}</span>
+                  </div>
+                </a>
+              </div>
+              {% assign related_count = related_count | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section-main-product",
+  "settings": [
+    { "type": "checkbox", "id": "show_trust_badges", "label": "Show trust badges", "default": true },
+    { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy Now button", "default": true },
+    { "type": "checkbox", "id": "show_stock", "label": "Show stock scarcity", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show description", "default": true },
+    { "type": "checkbox", "id": "show_faq", "label": "Show FAQs accordion", "default": true },
+    { "type": "checkbox", "id": "show_related", "label": "Show related products", "default": true }
+  ]
+}
+{% endschema %}

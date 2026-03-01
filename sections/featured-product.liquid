@@ -1,0 +1,56 @@
+{% if section.settings.product != blank %}
+  {% assign product = section.settings.product %}
+  <section class="featured-product section-spacing">
+    <div class="page-width featured-product__grid">
+      <div class="featured-product__media fade-in">
+        {% if section.settings.show_badge %}
+          <span class="badge badge--accent featured-product__badge">{{ section.settings.badge_text | default: 'Featured' }}</span>
+        {% endif %}
+        <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" width="800" height="800" loading="lazy">
+      </div>
+      <div class="featured-product__content fade-in">
+        <h2 class="featured-product__title">{{ product.title }}</h2>
+        <div class="featured-product__price">{{ product.price | money }}</div>
+        {% if product.description != blank %}
+          <div class="featured-product__desc">{{ product.description | strip_html | truncate: 120 }}</div>
+        {% endif %}
+        {% if section.settings.benefit_1 != blank or section.settings.benefit_2 != blank %}
+          <ul class="featured-product__benefits">
+            {% if section.settings.benefit_1 != blank %}<li>{{ section.settings.benefit_1 }}</li>{% endif %}
+            {% if section.settings.benefit_2 != blank %}<li>{{ section.settings.benefit_2 }}</li>{% endif %}
+            {% if section.settings.benefit_3 != blank %}<li>{{ section.settings.benefit_3 }}</li>{% endif %}
+          </ul>
+        {% endif %}
+        <div class="featured-product__form">
+          {% form 'product', product, id: 'featured-product-form' %}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="btn btn--primary" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
+            </button>
+            {% if section.settings.show_stock and product.available %}
+              <p class="stock-badge">{{ 'products.product.only_left' | t: count: product.selected_or_first_available_variant.inventory_quantity | default: 'Limited stock' }}</p>
+            {% endif %}
+          {% endform %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Featured product",
+  "tag": "section",
+  "class": "section-featured-product",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "checkbox", "id": "show_badge", "label": "Show badge", "default": true },
+    { "type": "text", "id": "badge_text", "label": "Badge text", "default": "Featured" },
+    { "type": "checkbox", "id": "show_stock", "label": "Show stock note", "default": true },
+    { "type": "text", "id": "benefit_1", "label": "Benefit 1" },
+    { "type": "text", "id": "benefit_2", "label": "Benefit 2" },
+    { "type": "text", "id": "benefit_3", "label": "Benefit 3" }
+  ],
+  "presets": [{ "name": "Featured product" }]
+}
+{% endschema %}

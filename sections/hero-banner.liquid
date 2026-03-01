@@ -1,0 +1,44 @@
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="hero__inner">
+    {% if section.settings.tagline != blank %}
+      <p class="hero__tagline">{{ section.settings.tagline }}</p>
+    {% endif %}
+    <h1 class="hero__title">
+      {% if section.settings.headline != blank %}
+        <span data-typing="{{ section.settings.headline }}" data-typing-speed="{{ section.settings.typing_speed | default: 80 }}">{{ section.settings.headline }}</span>
+      {% else %}
+        {{ section.settings.headline_static | default: 'Upgrade Your Everyday Life' }}
+      {% endif %}
+    </h1>
+    {% if section.settings.subheadline != blank %}
+      <p class="hero__subtitle">{{ section.settings.subheadline }}</p>
+    {% endif %}
+    <div class="hero__buttons">
+      <a href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}" class="btn btn--primary">{{ section.settings.cta_text | default: 'Shop Now' }}</a>
+      {% if section.settings.cta_secondary_url != blank %}
+        <a href="{{ section.settings.cta_secondary_url }}" class="btn btn--secondary">{{ section.settings.cta_secondary_text | default: 'Explore' }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero banner",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Premium Smart Lifestyle" },
+    { "type": "text", "id": "headline", "label": "Headline (typing)", "default": "Upgrade Your Everyday Life" },
+    { "type": "text", "id": "headline_static", "label": "Headline (static, if no typing)" },
+    { "type": "range", "id": "typing_speed", "min": 40, "max": 150, "step": 10, "label": "Typing speed (ms)", "default": 80 },
+    { "type": "textarea", "id": "subheadline", "label": "Subheadline", "default": "Discover innovative gadgets and essentials for a smarter, better you." },
+    { "type": "text", "id": "cta_text", "label": "Primary button text", "default": "Shop Now" },
+    { "type": "url", "id": "cta_url", "label": "Primary button URL" },
+    { "type": "text", "id": "cta_secondary_text", "label": "Secondary button text", "default": "Explore" },
+    { "type": "url", "id": "cta_secondary_url", "label": "Secondary button URL" }
+  ],
+  "presets": [{ "name": "Hero banner" }]
+}
+{% endschema %}

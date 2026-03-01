@@ -1,0 +1,25 @@
+<section class="page-section section-spacing">
+  <div class="page-width" style="max-width:560px;">
+    <h1 class="fade-in">{{ page.title | default: 'Track Order' }}</h1>
+    <p class="fade-in" style="color:var(--color-text-secondary);margin:1rem 0 2rem;">Enter your order number and email to track your shipment.</p>
+    <div class="glass-card" style="padding:2rem;">
+      <form action="{{ routes.root_url }}apps/track-order" method="get" class="fade-in" id="track-form">
+        <label style="display:block;margin-bottom:0.5rem;font-size:1.4rem;">Order number</label>
+        <input type="text" name="order" class="input" placeholder="e.g. #1001" required style="margin-bottom:1rem;">
+        <label style="display:block;margin-bottom:0.5rem;font-size:1.4rem;">Email</label>
+        <input type="email" name="email" class="input" placeholder="your@email.com" required style="margin-bottom:1.5rem;">
+        <button type="submit" class="btn btn--primary" style="width:100%;">Track Order</button>
+      </form>
+      <p style="margin-top:1.5rem;font-size:1.3rem;color:var(--color-text-secondary);">You can find your order number in the confirmation email we sent you.</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Track order",
+  "tag": "section",
+  "class": "section-main-track-order",
+  "settings": []
+}
+{% endschema %}

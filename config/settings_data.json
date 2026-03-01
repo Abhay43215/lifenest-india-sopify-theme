@@ -1,0 +1,22 @@
+{
+  "current": {
+    "color_primary": "#0B0F19",
+    "color_secondary": "#111827",
+    "color_accent_start": "#00E5A8",
+    "color_accent_end": "#00C2FF",
+    "color_text": "#FFFFFF",
+    "color_text_secondary": "#9CA3AF",
+    "logo_width": 180,
+    "cart_type": "drawer",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {}
+      }
+    }
+  }
+}

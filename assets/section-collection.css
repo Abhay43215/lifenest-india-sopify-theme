@@ -1,0 +1,44 @@
+/* Collection / Shop - LifeNest */
+.collection-page { padding: 2rem 0 4rem; }
+.collection__header { margin-bottom: 2rem; }
+.collection__title { margin-bottom: 0.5rem; }
+.collection__desc { color: var(--color-text-secondary); font-size: 1.4rem; }
+.collection__grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+@media (min-width: 750px) { .collection__grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 990px) { .collection__grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
+.product-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+.product-card__image { aspect-ratio: 1; overflow: hidden; }
+.product-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.product-card:hover .product-card__image img { transform: scale(1.05); }
+.product-card__content { padding: 1.5rem; }
+.product-card__title { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; line-height: 1.3; }
+.product-card__title a:hover { color: var(--color-accent-start); }
+.product-card__price { font-size: 1.6rem; font-weight: 600; color: var(--color-accent-start); }
+.pagination { display: flex; justify-content: center; gap: 0.5rem; margin-top: 3rem; }
+.pagination a, .pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  font-weight: 500;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--color-text);
+}
+.pagination a:hover { border-color: var(--color-accent-start); color: var(--color-accent-start); }
+.pagination .current { background: var(--accent-gradient); color: var(--color-primary); border-color: transparent; }

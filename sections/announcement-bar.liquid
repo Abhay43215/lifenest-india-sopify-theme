@@ -1,0 +1,27 @@
+{% if section.settings.show_announcement %}
+<div class="announcement-bar" style="background: var(--color-secondary); border-bottom: 1px solid var(--glass-border); padding: 0.6rem 1rem; text-align: center; font-size: 1.3rem; color: var(--color-text-secondary);">
+  <div class="page-width">
+    {{ section.settings.text | default: 'Free shipping on orders above ₹999 | COD Available across India' }}
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Free shipping on orders above ₹999 | COD Available across India"
+    }
+  ]
+}
+{% endschema %}

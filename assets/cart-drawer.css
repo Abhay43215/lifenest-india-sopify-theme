@@ -1,0 +1,51 @@
+/* Cart Drawer - LifeNest */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  background: var(--color-secondary);
+  border-left: 1px solid var(--glass-border);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
+}
+.cart-drawer.is-open { transform: translateX(0); }
+.cart-drawer__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.cart-drawer__overlay.is-open { opacity: 1; visibility: visible; }
+.cart-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--glass-border);
+}
+.cart-drawer__title { font-size: 1.8rem; font-weight: 600; }
+.cart-drawer__close { padding: 0.5rem; color: var(--color-text); }
+.cart-drawer__items { flex: 1; overflow-y: auto; padding: 1.5rem 2rem; }
+.cart-drawer__empty { text-align: center; padding: 3rem 2rem; color: var(--color-text-secondary); }
+.cart-drawer__footer { padding: 1.5rem 2rem; border-top: 1px solid var(--glass-border); }
+.cart-drawer__subtotal { display: flex; justify-content: space-between; font-size: 1.6rem; font-weight: 600; margin-bottom: 1rem; }
+.cart-drawer__checkout { width: 100%; padding: 1.2rem; font-size: 1.5rem; }
+.cart-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--glass-border); }
+.cart-item__image { width: 80px; height: 80px; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+.cart-item__image img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item__details { flex: 1; min-width: 0; }
+.cart-item__title { font-size: 1.4rem; font-weight: 500; margin-bottom: 0.3rem; }
+.cart-item__price { font-size: 1.3rem; color: var(--color-accent-start); }
+.cart-item__qty { margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.cart-item__qty button { width: 32px; height: 32px; border-radius: 8px; background: var(--glass-bg); color: var(--color-text); font-size: 1.4rem; }
+.cart-item__qty span { min-width: 28px; text-align: center; }
