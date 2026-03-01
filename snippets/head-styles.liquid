@@ -12,7 +12,7 @@
 {% if template.name == 'product' %}
   {{ 'section-product.css' | asset_url | stylesheet_tag }}
 {% endif %}
-{% if template.name == 'collection' or template.name == 'cart' %}
+{% if template.name == 'collection' or template.name == 'cart' or template.name == 'search' %}
   {{ 'section-collection.css' | asset_url | stylesheet_tag }}
 {% endif %}
 {{ 'cart-drawer.css' | asset_url | stylesheet_tag }}

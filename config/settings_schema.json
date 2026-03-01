@@ -55,13 +55,13 @@
         "type": "font_picker",
         "id": "font_heading",
         "label": "Headings font",
-        "default": "poppins_n6"
+        "default": "helvetica_n7"
       },
       {
         "type": "font_picker",
         "id": "font_body",
         "label": "Body font",
-        "default": "inter_n4"
+        "default": "helvetica_n4"
       }
     ]
   },

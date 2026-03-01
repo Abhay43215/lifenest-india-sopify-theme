@@ -46,4 +46,14 @@
     closeCartButtons.forEach(function (btn) { btn.addEventListener('click', closeCart); });
     if (cartOverlay) cartOverlay.addEventListener('click', closeCart);
   }
+
+  // Accordion toggle (product FAQs, etc.)
+  document.querySelectorAll('[data-accordion-trigger]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var content = this.nextElementSibling;
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', !expanded);
+      content.hidden = expanded;
+    });
+  });
 })();

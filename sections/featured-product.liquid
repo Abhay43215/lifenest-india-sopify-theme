@@ -28,7 +28,10 @@
               {% if product.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}
             </button>
             {% if section.settings.show_stock and product.available %}
-              <p class="stock-badge">{{ 'products.product.only_left' | t: count: product.selected_or_first_available_variant.inventory_quantity | default: 'Limited stock' }}</p>
+              {% assign inv = product.selected_or_first_available_variant.inventory_quantity %}
+              {% if inv > 0 and inv <= 10 %}
+                <p class="stock-badge">{{ 'products.product.only_left' | t: count: inv }}</p>
+              {% endif %}
             {% endif %}
           {% endform %}
         </div>

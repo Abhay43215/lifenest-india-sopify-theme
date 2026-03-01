@@ -81,6 +81,33 @@
     },
     "reviews": {
       "type": "reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "review": "Amazing quality and fast delivery. LifeNest is my go-to for smart lifestyle products.",
+            "author": "Priya S.",
+            "meta": "Verified Buyer"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "review": "The product exceeded my expectations. Packaging was premium and the item works perfectly.",
+            "author": "Rahul M.",
+            "meta": "Verified Buyer"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "review": "Great experience from order to delivery. COD made it so convenient. Will order again!",
+            "author": "Anita K.",
+            "meta": "Verified Buyer"
+          }
+        }
+      },
+      "block_order": ["r1", "r2", "r3"],
       "settings": { "heading": "What Our Customers Say" }
     },
     "newsletter": {

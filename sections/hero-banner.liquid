@@ -6,7 +6,7 @@
     {% endif %}
     <h1 class="hero__title">
       {% if section.settings.headline != blank %}
-        <span data-typing="{{ section.settings.headline }}" data-typing-speed="{{ section.settings.typing_speed | default: 80 }}">{{ section.settings.headline }}</span>
+        <span data-typing="{{ section.settings.headline | escape }}" data-typing-speed="{{ section.settings.typing_speed | default: 80 }}">{{ section.settings.headline }}</span>
       {% else %}
         {{ section.settings.headline_static | default: 'Upgrade Your Everyday Life' }}
       {% endif %}

@@ -1,0 +1,38 @@
+<section class="page-section section-spacing">
+  <div class="page-width">
+    <h1 class="fade-in">{{ 'general.search' | t | default: 'Search' }}</h1>
+    <form action="{{ routes.search_url }}" method="get" class="fade-in" style="margin:2rem 0;">
+      <input type="search" name="q" class="input" placeholder="{{ 'general.search_placeholder' | t | default: 'Search products...' }}" value="{{ search.terms | escape }}" style="max-width:400px;">
+      <button type="submit" class="btn btn--primary" style="margin-top:1rem;">{{ 'general.search' | t }}</button>
+    </form>
+    {% if search.performed %}
+      <p style="color:var(--color-text-secondary);margin-bottom:2rem;">{{ search.results_count }} {{ 'general.results' | t | default: 'results' }}</p>
+      <div class="collection__grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            <div class="product-card fade-in">
+              <a href="{{ item.url }}">
+                <div class="product-card__image">
+                  {% if item.featured_image %}<img src="{{ item.featured_image | image_url: width: 500 }}" alt="{{ item.title | escape }}" loading="lazy" width="400" height="400">{% else %}<div style="aspect-ratio:1;background:var(--color-secondary);"></div>{% endif %}
+                </div>
+                <div class="product-card__content">
+                  <h3 class="product-card__title">{{ item.title }}</h3>
+                  <span class="product-card__price">{{ item.price | money }}</span>
+                </div>
+              </a>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

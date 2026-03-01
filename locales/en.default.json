@@ -1,7 +1,11 @@
 {
   "general": {
+    "404": "Page not found",
     "home": "Home",
     "shop": "Shop",
+    "search": "Search",
+    "search_placeholder": "Search products...",
+    "results": "results",
     "shop_now": "Shop Now",
     "search": "Search",
     "account": "Account",

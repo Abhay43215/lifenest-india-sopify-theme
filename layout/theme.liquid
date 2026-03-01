@@ -31,10 +31,10 @@
       --color-accent-end: {{ settings.color_accent_end | default: '#00C2FF' }};
       --color-text: {{ settings.color_text | default: '#FFFFFF' }};
       --color-text-secondary: {{ settings.color_text_secondary | default: '#9CA3AF' }};
-      --font-heading: {{ settings.font_heading.family }}, sans-serif;
-      --font-body: {{ settings.font_body.family }}, sans-serif;
-      --font-heading-weight: {{ settings.font_heading.weight }};
-      --font-body-weight: {{ settings.font_body.weight }};
+      --font-heading: {% if settings.font_heading %}{{ settings.font_heading.family }}{% else %}Poppins{% endif %}, sans-serif;
+      --font-body: {% if settings.font_body %}{{ settings.font_body.family }}{% else %}Inter{% endif %}, sans-serif;
+      --font-heading-weight: {% if settings.font_heading %}{{ settings.font_heading.weight }}{% else %}600{% endif %};
+      --font-body-weight: {% if settings.font_body %}{{ settings.font_body.weight }}{% else %}400{% endif %};
       --accent-gradient: linear-gradient(135deg, var(--color-accent-start), var(--color-accent-end));
       --glass-bg: rgba(17, 24, 39, 0.6);
       --glass-border: rgba(255, 255, 255, 0.08);

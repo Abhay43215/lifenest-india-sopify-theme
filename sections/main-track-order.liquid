@@ -3,7 +3,7 @@
     <h1 class="fade-in">{{ page.title | default: 'Track Order' }}</h1>
     <p class="fade-in" style="color:var(--color-text-secondary);margin:1rem 0 2rem;">Enter your order number and email to track your shipment.</p>
     <div class="glass-card" style="padding:2rem;">
-      <form action="{{ routes.root_url }}apps/track-order" method="get" class="fade-in" id="track-form">
+      <form action="{{ request.path }}" method="get" class="fade-in" id="track-form">
         <label style="display:block;margin-bottom:0.5rem;font-size:1.4rem;">Order number</label>
         <input type="text" name="order" class="input" placeholder="e.g. #1001" required style="margin-bottom:1rem;">
         <label style="display:block;margin-bottom:0.5rem;font-size:1.4rem;">Email</label>
